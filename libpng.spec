@@ -1,7 +1,7 @@
 Name:           libpng
 Epoch:          2
-Version:        1.6.55
-Release:        2
+Version:        1.6.58
+Release:        1
 Summary:        A library of functions for manipulating PNG image format files
 License:        zlib
 URL:            http://www.libpng.org/pub/png/libpng.html
@@ -10,7 +10,6 @@ Source1:        pngusr.dfa
 
 Patch0:         libpng-multilib.patch
 Patch1:         libpng-fix-arm-neon.patch
-Patch2:         CVE-2019-6129.patch
 
 BuildRequires:  zlib-devel autoconf automake libtool
 
@@ -89,6 +88,9 @@ make check
 %{_mandir}/man*/*
 
 %changelog
+* Thu Nov 13 2026 g30052652 <g30052652@huawei.com> - 1.6.58-1
+- update 1.6.58
+
 * Thu May 10 2025 zhouwenpei <guomengyu5@h-partners.com> - 1.6.55-1
 - update 1.6.55
 

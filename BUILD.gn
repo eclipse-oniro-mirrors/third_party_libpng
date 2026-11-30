@@ -5,32 +5,31 @@ import("//build/ohos.gni")
 action("libpng_action") {
   script = "//third_party/libpng/install.py"
   outputs = [
-    "${target_gen_dir}/libpng-1.6.55/png.c",
-    "${target_gen_dir}/libpng-1.6.55/pngerror.c",
-    "${target_gen_dir}/libpng-1.6.55/pngget.c",
-    "${target_gen_dir}/libpng-1.6.55/pngmem.c",
-    "${target_gen_dir}/libpng-1.6.55/pngpread.c",
-    "${target_gen_dir}/libpng-1.6.55/pngread.c",
-    "${target_gen_dir}/libpng-1.6.55/pngrio.c",
-    "${target_gen_dir}/libpng-1.6.55/pngrtran.c",
-    "${target_gen_dir}/libpng-1.6.55/pngrutil.c",
-    "${target_gen_dir}/libpng-1.6.55/pngset.c",
-    "${target_gen_dir}/libpng-1.6.55/pngtrans.c",
-    "${target_gen_dir}/libpng-1.6.55/pngwio.c",
-    "${target_gen_dir}/libpng-1.6.55/pngwrite.c",
-    "${target_gen_dir}/libpng-1.6.55/pngwtran.c",
-    "${target_gen_dir}/libpng-1.6.55/pngwutil.c",
-    "${target_gen_dir}/libpng-1.6.55/arm/arm_init.c",
-    "${target_gen_dir}/libpng-1.6.55/arm/filter_neon_intrinsics.c",
-    "${target_gen_dir}/libpng-1.6.55/arm/palette_neon_intrinsics.c",
+    "${target_gen_dir}/libpng-1.6.58/png.c",
+    "${target_gen_dir}/libpng-1.6.58/pngerror.c",
+    "${target_gen_dir}/libpng-1.6.58/pngget.c",
+    "${target_gen_dir}/libpng-1.6.58/pngmem.c",
+    "${target_gen_dir}/libpng-1.6.58/pngpread.c",
+    "${target_gen_dir}/libpng-1.6.58/pngread.c",
+    "${target_gen_dir}/libpng-1.6.58/pngrio.c",
+    "${target_gen_dir}/libpng-1.6.58/pngrtran.c",
+    "${target_gen_dir}/libpng-1.6.58/pngrutil.c",
+    "${target_gen_dir}/libpng-1.6.58/pngset.c",
+    "${target_gen_dir}/libpng-1.6.58/pngtrans.c",
+    "${target_gen_dir}/libpng-1.6.58/pngwio.c",
+    "${target_gen_dir}/libpng-1.6.58/pngwrite.c",
+    "${target_gen_dir}/libpng-1.6.58/pngwtran.c",
+    "${target_gen_dir}/libpng-1.6.58/pngwutil.c",
+    "${target_gen_dir}/libpng-1.6.58/arm/arm_init.c",
+    "${target_gen_dir}/libpng-1.6.58/arm/filter_neon_intrinsics.c",
+    "${target_gen_dir}/libpng-1.6.58/arm/palette_neon_intrinsics.c",
   ]
 
-  inputs = [ "//third_party/libpng/libpng-1.6.55.tar.gz" ]
+  inputs = [ "//third_party/libpng/libpng-1.6.58.tar.gz" ]
 
   inputs += [
     "backport-libpng-1.6.37-enable-valid.patch",
     "CVE-2018-14048.patch",
-    "CVE-2019-6129.patch",
     "huawei_libpng_CMakeList.patch",
     "libpng-fix-arm-neon.patch",
     "libpng-multilib.patch",
@@ -51,7 +50,7 @@ if (defined(ohos_lite)) {
   import("//build/lite/config/component/lite_component.gni")
 
   config("libpng_config") {
-    include_dirs = [ "${target_gen_dir}/libpng-1.6.55/" ]
+    include_dirs = [ "${target_gen_dir}/libpng-1.6.58/" ]
   }
 
   libpng_source = get_target_outputs(":libpng_action")
@@ -79,7 +78,7 @@ if (defined(ohos_lite)) {
   import("//build/ohos.gni")
 
   config("libpng_config") {
-    include_dirs = [ "${target_gen_dir}/libpng-1.6.55/" ]
+    include_dirs = [ "${target_gen_dir}/libpng-1.6.58/" ]
   }
 
   config("libpng_wno_config") {
@@ -104,7 +103,7 @@ if (defined(ohos_lite)) {
 
   ohos_source_set("png_static") {
     sources = get_target_outputs(":libpng_action")
-    include_dirs = [ "${target_gen_dir}/libpng-1.6.55/" ]
+    include_dirs = [ "${target_gen_dir}/libpng-1.6.58/" ]
     external_deps = [ "zlib:libz" ]
     deps = [ ":libpng_action" ]
     public_configs = [ ":libpng_config" ]
@@ -114,7 +113,7 @@ if (defined(ohos_lite)) {
 
   ohos_shared_library("libpng") {
     sources = get_target_outputs(":libpng_action")
-    include_dirs = [ "${target_gen_dir}/libpng-1.6.55/" ]
+    include_dirs = [ "${target_gen_dir}/libpng-1.6.58/" ]
     deps = [ ":libpng_action" ]
     if (is_arkui_x) {
       deps += [ "//third_party/zlib:libz" ]
@@ -157,7 +156,7 @@ if (defined(ohos_lite)) {
     ]
     sources = get_target_outputs(":libpng_action")
 
-    include_dirs = [ "${target_gen_dir}/libpng-1.6.55/" ]
+    include_dirs = [ "${target_gen_dir}/libpng-1.6.58/" ]
     deps = [ ":libpng_action" ]
     if (is_arkui_x) {
       deps += [ "//third_party/zlib:libz" ]
