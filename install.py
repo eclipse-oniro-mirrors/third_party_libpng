@@ -37,7 +37,6 @@ def move_file(src_path, dst_path):
         "libpng-multilib.patch",
         "backport-libpng-1.6.37-enable-valid.patch",
         "pnglibconf.h",
-        "CVE-2018-14048.patch",
         "libpng_optimize.patch"
     ]
     for file in files:
@@ -63,7 +62,6 @@ def do_patch(target_dir):
         "libpng-fix-arm-neon.patch",
         "libpng-multilib.patch",
         "backport-libpng-1.6.37-enable-valid.patch",
-        "CVE-2018-14048.patch",
         "libpng_optimize.patch"
     ]
 
